@@ -1,17 +1,16 @@
-# Render Blueprint: the Sellbird dashboard as a Docker web service with a
-# persistent disk for config, knowledge and the SQLite database.
+# Render Blueprint: the Sellbird dashboard as a Docker web service.
+# Free plan: no persistent disk, so /data (config, knowledge, SQLite, the
+# dashboard token) resets whenever the service restarts or spins down. For
+# data that survives, switch plan to starter and add:
+#   disk: { name: sellbird-data, mountPath: /data, sizeGB: 1 }
 services:
   - type: web
     name: sellbird
     runtime: docker
     dockerfilePath: ./Dockerfile.render
-    plan: starter
+    plan: free
     envVars:
       - key: SELLBIRD_HOME
         value: /data
       - key: ANTHROPIC_API_KEY
         sync: false
-    disk:
-      name: sellbird-data
-      mountPath: /data
-      sizeGB: 1
