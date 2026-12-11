@@ -1,0 +1,17 @@
+# Render Blueprint: the Sellbird dashboard as a Docker web service with a
+# persistent disk for config, knowledge and the SQLite database.
+services:
+  - type: web
+    name: sellbird
+    runtime: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: starter
+    envVars:
+      - key: SELLBIRD_HOME
+        value: /data
+      - key: ANTHROPIC_API_KEY
+        sync: false
+    disk:
+      name: sellbird-data
+      mountPath: /data
+      sizeGB: 1

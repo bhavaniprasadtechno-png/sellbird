@@ -12,3 +12,6 @@
 !skills/**
 **/__pycache__
 **/*.pyc
+!Dockerfile.render
+!.env.example
+!scripts/render-start.sh
